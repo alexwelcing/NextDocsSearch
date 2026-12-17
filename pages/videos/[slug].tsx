@@ -129,15 +129,15 @@ export default function VideoPage({
           <Link href="/">Alex Welcing</Link> / <Link href="/articles">Archive</Link> / Video
         </nav>
         <article>
+          <video controls preload="none" src={`/images/article-videos/${slug}.mp4`} poster={ogPath} style={{ width: '100%' }}>
+            Your browser does not support embedded video.{' '}
+            <a href={`/images/article-videos/${slug}.mp4`}>Download the MP4.</a>
+          </video>
           <header>
             <h1>{title}</h1>
             {date && <time dateTime={date}>{date.slice(0, 10)}</time>}
             <p>{description}</p>
           </header>
-          <video controls preload="none" src={`/images/article-videos/${slug}.mp4`}>
-            Your browser does not support embedded video.{' '}
-            <a href={`/images/article-videos/${slug}.mp4`}>Download the MP4.</a>
-          </video>
           {hasArticle && (
             <p>
               <Link href={`/articles/${slug}`}>Read the full record: {title}</Link>
